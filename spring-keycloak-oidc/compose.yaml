@@ -1,0 +1,13 @@
+# Keycloak local para la PoC. SOLO DESARROLLO: modo start-dev, usuario admin/admin y secretos de ejemplo.
+# Levantar:  docker compose up -d     ·     Consola: http://localhost:8080 (admin / admin)
+services:
+  keycloak:
+    image: quay.io/keycloak/keycloak:26.8.2
+    command: ["start-dev", "--import-realm"]
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: admin
+      KC_BOOTSTRAP_ADMIN_PASSWORD: admin
+    ports:
+      - "127.0.0.1:8080:8080"
+    volumes:
+      - ./keycloak/kovqen-demo-realm.json:/opt/keycloak/data/import/kovqen-demo-realm.json:ro

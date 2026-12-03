@@ -1,0 +1,22 @@
+server:
+  port: 8081 # Keycloak usa el 8080
+
+spring:
+  application:
+    name: spring-keycloak-oidc
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          # Spring descarga la configuración y las llaves públicas de Keycloak desde esta URL
+          # (/.well-known/openid-configuration) y valida firma, expiración y emisor de cada token.
+          issuer-uri: ${KEYCLOAK_ISSUER:http://localhost:8080/realms/kovqen-demo}
+          # Además exige que el token haya sido emitido PARA esta API (claim "aud").
+          audiences:
+            - demo-api
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

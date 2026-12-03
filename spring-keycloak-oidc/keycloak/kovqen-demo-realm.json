@@ -1,0 +1,82 @@
+{
+  "realm": "kovqen-demo",
+  "enabled": true,
+  "sslRequired": "external",
+  "accessTokenLifespan": 300,
+  "roles": {
+    "realm": [
+      { "name": "pedidos-leer", "description": "Puede listar pedidos" },
+      { "name": "pedidos-escribir", "description": "Puede crear pedidos" }
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "demo-api",
+      "name": "API de pedidos (audiencia de los tokens)",
+      "enabled": true,
+      "publicClient": false,
+      "bearerOnly": false,
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false
+    },
+    {
+      "clientId": "demo-lector",
+      "name": "Cliente de ejemplo con rol de lectura",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "solo-local-lector",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "audiencia-demo-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "demo-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    },
+    {
+      "clientId": "demo-escritor",
+      "name": "Cliente de ejemplo con rol de lectura y escritura",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "solo-local-escritor",
+      "standardFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": true,
+      "protocolMappers": [
+        {
+          "name": "audiencia-demo-api",
+          "protocol": "openid-connect",
+          "protocolMapper": "oidc-audience-mapper",
+          "config": {
+            "included.client.audience": "demo-api",
+            "access.token.claim": "true",
+            "id.token.claim": "false"
+          }
+        }
+      ]
+    }
+  ],
+  "users": [
+    {
+      "username": "service-account-demo-lector",
+      "enabled": true,
+      "serviceAccountClientId": "demo-lector",
+      "realmRoles": ["pedidos-leer"]
+    },
+    {
+      "username": "service-account-demo-escritor",
+      "enabled": true,
+      "serviceAccountClientId": "demo-escritor",
+      "realmRoles": ["pedidos-leer", "pedidos-escribir"]
+    }
+  ]
+}
